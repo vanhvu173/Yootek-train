@@ -42,8 +42,6 @@ static void LogRead(bool ok, const I2cPayload_t* p) {
                   p->temperature, p->errorCode);
 }
 
-
-
 void I2cMaster_Init() {
     // Ép kiểu rõ ràng để tránh nhập nhằng overload Wire.begin()
     Wire.begin((int)ctx.cfg.sdaPin, (int)ctx.cfg.sclPin, (uint32_t)ctx.cfg.freqHz);

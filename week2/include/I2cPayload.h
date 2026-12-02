@@ -5,7 +5,6 @@
 
 // Gói tin dùng chung cho cả Master và Slave
 
-// --- Mã lệnh ---
 #define I2C_CMD_SET_TEMP    0x10    // Master -> Slave: đặt nhiệt độ
 #define I2C_CMD_REPORT      0x20    // Slave -> Master: báo cáo trạng thái
 

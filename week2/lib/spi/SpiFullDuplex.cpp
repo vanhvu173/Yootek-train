@@ -3,8 +3,6 @@
 #include "SoftTimer.h"
 #include <SPI.h>
 
-// ===================== Kiểu dữ liệu nội bộ =====================
-
 // Cấu hình VSPI
 typedef struct {
     uint8_t  sckPin;
@@ -35,8 +33,6 @@ static SpiCtx_t ctx = {
     { { SPI_PERIOD_MS, 0 }, 0, { 0, 0, 0 }, { 0, 0, 0 } }
 };
 
-// ===================== Chân CS (điều khiển bằng tay) =====================
-
 static void CsInit() {
     pinMode(ctx.cfg.csPin, OUTPUT);
     digitalWrite(ctx.cfg.csPin, HIGH);
@@ -45,8 +41,6 @@ static void CsInit() {
 static void CsSelect(bool selected) {
     digitalWrite(ctx.cfg.csPin, selected ? LOW : HIGH);
 }
-
-// ===================== Xử lý gói tin =====================
 
 static void BuildTxPacket() {
     ctx.st.tx.packetId    = ctx.st.counter++;
@@ -59,12 +53,10 @@ static void LogExchange() {
                   ctx.st.tx.packetId, ctx.st.rx.packetId, ctx.st.rx.sensorValue);
 }
 
-// ===================== API công khai =====================
-
 void SpiFullDuplex_Init() {
     // Truyền SS = -1 để SPI không chiếm chân CS, ta tự điều khiển bằng CsSelect()
     vspi.begin(ctx.cfg.sckPin, ctx.cfg.misoPin, ctx.cfg.mosiPin, -1);
-    CsInit(); // phải gọi SAU begin()
+    CsInit();
 }
 
 void SpiFullDuplex_Transfer(const SpiPacket_t* txData, SpiPacket_t* rxData) {

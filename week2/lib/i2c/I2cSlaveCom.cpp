@@ -2,8 +2,6 @@
 #include "PinConfig.h"
 #include <Wire.h>
 
-// ===================== Kiểu dữ liệu nội bộ =====================
-
 typedef void (*I2cCmdCb)(const I2cPayload_t* payload);
 
 // Bảng lệnh: mỗi mã lệnh từ Master ứng với 1 callback
@@ -38,7 +36,6 @@ static I2cSlaveCtx_t ctx = {
     { false, { 0, 0, 0 }, { I2C_CMD_REPORT, 0, I2C_ERR_NONE }, 0 }
 };
 
-// ===================== Callback xử lý lệnh =====================
 // Chạy trong ngữ cảnh ngắt/Wire nên chỉ cập nhật biến, không in log
 
 static void OnSetTemp(const I2cPayload_t* p) {
@@ -65,8 +62,6 @@ static void RefreshReply() {
     ctx.st.tx.temperature = ctx.st.setpoint;
 }
 
-// ===================== Callback của Wire =====================
-
 static void DrainWire() {
     while (Wire.available()) Wire.read();
 }
@@ -86,8 +81,6 @@ static void OnWireReceive(int len) {
 static void OnWireRequest() {
     Wire.write((const uint8_t*)&ctx.st.tx, sizeof(I2cPayload_t));
 }
-
-// ===================== API công khai =====================
 
 void I2cSlave_Init() {
     // Đăng ký callback TRƯỚC khi begin()

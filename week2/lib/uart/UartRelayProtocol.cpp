@@ -2,8 +2,6 @@
 #include "PinConfig.h"
 #include "SoftTimer.h"
 
-// ===================== Kiểu dữ liệu nội bộ =====================
-
 typedef void (*RelayCmdCb)(const RelayFrame_t* frame);
 
 // Bảng lệnh: mỗi mã lệnh phản hồi từ Relay-X8 ứng với 1 callback
@@ -43,8 +41,6 @@ static UartRelayCtx_t ctx = {
     { { UART_RELAY_PERIOD_MS, 0 }, 0x01 }
 };
 
-// ===================== Callback xử lý lệnh =====================
-
 static void OnSetAck(const RelayFrame_t* f) {
     Serial.printf("[UART] SET ack | Mask: 0x%02X\n", f->relayMask);
 }
@@ -57,8 +53,6 @@ static const RelayCmdEntry_t kCmdTable[] = {
     { RELAY_CMD_SET,    OnSetAck },
     { RELAY_CMD_STATUS, OnStatus },
 };
-
-// ===================== Khung truyền =====================
 
 static uint8_t CalculateChecksum(const RelayFrame_t* f) {
     return f->header ^ f->command ^ f->relayMask;
@@ -109,8 +103,6 @@ static void HandleIncomingBytes() {
     }
 }
 
-// ===================== Gửi dữ liệu =====================
-
 static void RotateMask() {
     ctx.tx.mask = (uint8_t)(ctx.tx.mask << 1);
     if (ctx.tx.mask == 0) ctx.tx.mask = 0x01;
@@ -120,8 +112,6 @@ static void SendNextMask() {
     UartRelay_SendCommand(RELAY_CMD_SET, ctx.tx.mask);
     RotateMask();
 }
-
-// ===================== API công khai =====================
 
 void UartRelay_Init() {
     Serial2.begin(ctx.cfg.baud, SERIAL_8N1, ctx.cfg.rxPin, ctx.cfg.txPin);
